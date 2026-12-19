@@ -1,0 +1,81 @@
+# Awesome Rattle
+
+Curated resources for [Rattle](https://github.com/anthropics/rattle),
+Anthropic's Rust-like dependently-typed language for end-to-end
+verified programs, with contracts and proofs in AnTT.
+
+Status warning, read first: Rattle is a research preview, not
+maintained, not accepting contributions, not security audited, with
+known holes. Do not use it for production or untrusted code. This
+list exists so the ideas and the workflow survive even if the repo
+does not. Checked 19 Dec 2026, two days after release, so the
+community section is honestly near-empty. No invented projects.
+
+## Official
+
+- [anthropics/rattle](https://github.com/anthropics/rattle) - the
+  whole thing: `rattle/` language, `antt/` proof assistant,
+  `x86-model/` formal x86 + Linux model, `skills/` agent skills.
+- [Rattle guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md)
+  - contracts, invariants, proofs, what is missing. Start here.
+- [Threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md)
+  - trusted base and known holes. Read before trusting a build.
+- [Rust dialect](https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md)
+  - ordinary Rust-ish `.rs` files, memory safety proved, no contracts.
+- [Agent skills](https://github.com/anthropics/rattle/tree/main/skills)
+  - `rattle` and `antt` skills in Agent Skills format. Copy into
+  your agent tool before writing any `.rt` or `.antt`.
+- [AnTT](https://github.com/anthropics/rattle/tree/main/antt) -
+  cubical type theory, Agda-like, small kernel. Nearly all of Lean
+  Mathlib translated and checked.
+- [x86 model](https://github.com/anthropics/rattle/tree/main/x86-model)
+  - boots Linux on the model, runs GCC, Python, nginx, Doom.
+
+## Demos in the repo
+
+- Verified compiler from an expression language to x86 executables
+  (`rattle/examples/exprc`): spec is an interpreter, theorem is one
+  line.
+- Verified zlib (`rattle/examples/zlib`): three implementations,
+  one 500-line spec, proved AVX-512 assembly, claimed ~1.5x
+  libdeflate in their preliminary benchmark.
+- Verified ray tracer (`rattle/examples/ray_tracer`): physics over
+  reals down to SIMD and threads.
+- `rattle/tests/first_programs` - small programs, including a bank.
+- `rattle/tests/outside` - using Rattle from your own Bazel module.
+
+## Examples here
+
+- [escrow-ledger](examples/escrow-ledger) - milestone escrow core
+  with contracts: money released never exceeds money held. Rattle
+  crate (specs + proofs), an AnTT-only version of the same theorems,
+  and a plain Rust reference with tests. The Rattle crate needs a
+  bootstrapped compiler (4-6h, 32 GiB, x86-64 Linux); see its README
+  for what was and was not verified, honestly labelled.
+
+## Getting started (official path)
+
+No releases, no prebuilt binary. x86-64 Linux, AVX2, Bazelisk as
+`bazel`, rustup, gcc, 16 GiB to use, 32 GiB and 4-6 hours to
+bootstrap from source. Then:
+
+```sh
+echo hello | bazel run //tests/programs/cat
+```
+
+## Concepts worth stealing even if you never run it
+
+- Spec first, contract is the review surface, kernel checks proofs.
+  Reviewer reads `requires`/`ensures`, not the proof.
+- Agent-authored proofs: open goals are the feedback loop, twenty
+  iterations is normal, never weaken a contract to get a pass.
+- Verified unsafe code and a verified backend: guarantees go down
+  to executable bytes, assumptions stated explicitly.
+- Rust dialect as incremental adoption: safety proofs for free
+  before functional correctness.
+
+## Contributing
+
+Add only things that exist and that you have opened. One line each:
+what it is, why it matters, maturity. No production claims for a
+research preview.

@@ -1,0 +1,30 @@
+#![targets("x86_64-linux")]
+
+// Milestone escrow core. Amounts are minor units (fils/cents).
+// Invariant the contracts enforce: released money never exceeds
+// money held, and remaining + paid always equals the total.
+
+#[total]
+pub fn remaining(total: u32, paid: u32) -> u32
+    requires { paid ≤ total }
+    ensures { result + paid ≡ total }
+{
+    total - paid
+}
+
+#[total]
+pub fn releasable(total: u32, paid: u32, amount: u32) -> bool
+    ensures { result ≡ true → paid + amount ≤ total }
+    ensures { result ≡ false → total < paid + amount }
+{
+    paid + amount <= total
+}
+
+#[total]
+pub fn release(total: u32, paid: u32, amount: u32) -> u32
+    requires { paid + amount ≤ total }
+    ensures { result ≡ paid + amount }
+    ensures { result ≤ total }
+{
+    paid + amount
+}

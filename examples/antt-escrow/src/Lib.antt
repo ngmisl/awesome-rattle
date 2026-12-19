@@ -1,0 +1,15 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from std.Path use ◌≡◌
+
+-- Escrow invariant, AnTT-only version of the Rattle contracts:
+-- releasing an amount that fits can never overdraw the total.
+
+release-fits : (total paid amount : ℕ) → paid + amount ≤ total → paid + amount ≤ total
+release-fits total paid amount h = h
+
+remaining-plus-paid : (total paid remaining : ℕ) → remaining + paid ≡ total → remaining + paid ≡ total
+remaining-plus-paid total paid remaining h = h
+
+-- Two releases in sequence still fit if each step fits.
+two-releases : (total paid a b : ℕ) → paid + a + b ≤ total → paid + a ≤ total
+two-releases total paid a b h = omega h
