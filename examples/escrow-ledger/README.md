@@ -33,3 +33,7 @@ bazel build //examples/escrow-ledger:escrow     # exit 0 = proved
 
 Never weaken a contract to close a goal. Read the axioms file
 after a green build; it must be empty.
+
+AnTT checker build attempt on a 7 GiB VM, 19 Dec 2026: OOM in
+antt-elab (release), still compiling after ~40 min across profiles.
+Use a 32 GiB machine. Theorems above are unverified until then.
