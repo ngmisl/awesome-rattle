@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awesome Rattle</title><meta name="description" content="Curated resources for Rattle, Anthropic's verified Rust-like language. Research preview, honest limits.">
+<meta property="og:title" content="Awesome Rattle"><meta property="og:description" content="Verified programs, contracts and proofs. Bank it, watch it, do not deploy it yet."><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff8ec;color:#263238;font-family:Georgia,serif;line-height:1.55}
+.wrap{max-width:980px;margin:auto;padding:28px 20px 64px}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(44px,8vw,84px);line-height:.95;margin:12px 0}h2{font-size:32px;margin:42px 0 14px}
+a{color:#7a1f2b}.hero{border:3px solid #263238;background:#ffe9ec;box-shadow:8px 8px 0 #263238;padding:28px}
+.warn{background:#fff3b0;border:3px solid #263238;padding:16px;margin:22px 0;box-shadow:5px 5px 0 #263238}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:3px solid #263238;padding:18px;box-shadow:5px 5px 0 #263238}.card:nth-child(1){background:#d8f3dc}.card:nth-child(2){background:#caf0f8}.card:nth-child(3){background:#ffe5ec}.card:nth-child(4){background:#e7c6ff}.card:nth-child(5){background:#ffecd1}.card:nth-child(6){background:#d9ed92}
+.num{font-family:ui-monospace,monospace;font-weight:700}.pixel{display:grid;grid-template-columns:repeat(8,12px);gap:2px;margin:18px 0}.pixel i{width:12px;height:12px;background:#263238}.pixel i:nth-child(3n){background:#ef476f}.pixel i:nth-child(4n){background:#06d6a0}.pixel i:nth-child(5n){background:#ffd166}
+code{background:#263238;color:#fff8ec;padding:2px 6px}footer{margin-top:48px}
+</style></head><body><main class="wrap">
+<section class="hero"><div class="mono">Curated list / checked 20 Dec 2026</div><h1>Awesome<br>Rattle</h1>
+<div class="pixel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p>Resources for <a href="https://github.com/anthropics/rattle">Rattle</a>, Anthropic's Rust-like dependently-typed language for end-to-end verified programs, with contracts and proofs in AnTT.</p>
+<p><strong>Bank it. Watch it. Do not deploy it yet.</strong></p></section>
+<div class="warn"><strong>Research preview.</strong> Not maintained, not security audited, known holes, x86-64 Linux only, no wasm. An unproved build has no runtime checks either.</div>
+<h2>Start here</h2><div class="grid">
+<article class="card"><div class="num">01</div><h3><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">Rattle guide</a></h3><p>Contracts, invariants, proofs, and what is missing.</p></article>
+<article class="card"><div class="num">02</div><h3><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">Threat model</a></h3><p>Trusted base and known holes. Read before trusting a build.</p></article>
+<article class="card"><div class="num">03</div><h3><a href="https://github.com/anthropics/rattle/tree/main/skills">Agent skills</a></h3><p>Copy into your agent tool before writing .rt or .antt.</p></article>
+<article class="card"><div class="num">04</div><h3><a href="https://github.com/anthropics/rattle/tree/main/antt">AnTT</a></h3><p>Cubical type theory, small kernel, Mathlib translated and checked.</p></article>
+<article class="card"><div class="num">05</div><h3><a href="https://github.com/ngmisl/rattle-vs-rust">rattle-vs-rust</a></h3><p>wc clone measured on speed, tokens, security and memory safety. Stage 0, contracts unchecked.</p></article>
+<article class="card"><div class="num">06</div><h3><a href="https://github.com/ngmisl/rattle-toolchain">rattle-toolchain</a></h3><p>Container bootstrap image. Unofficial, first full run still to come.</p></article>
+</div>
+<h2>Proof cost is the story</h2>
+<p>In a small wc clone, Rust took 627 tokens. Rattle contracts took about 770, spec plus invariants toward 1,464. A proved build is a different safety class. Getting the proof is the expensive part.</p>
+<h2>Concepts worth stealing</h2><ul>
+<li>Spec first. Contract is the review surface, kernel checks proofs.</li>
+<li>Open goals are the feedback loop. Never weaken a contract to get a pass.</li>
+<li>Verified unsafe and backend, assumptions stated explicitly.</li>
+<li>Rust dialect as incremental adoption before functional correctness.</li></ul>
+<footer class="mono"><a href="https://github.com/ngmisl/awesome-rattle">GitHub repo</a> / No invented projects</footer>
+</main></body></html>
