@@ -8,14 +8,21 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 User-agent: Claude-User
-Allow: /
+Disallow: /
 User-agent: PerplexityBot
 Allow: /
 User-agent: Perplexity-User
 Allow: /
 User-agent: Google-Extended
 Allow: /
+
+User-agent: anthropic-ai
+Disallow: /
+User-agent: Claude-Web
+Disallow: /
+User-agent: Claude-SearchBot
+Disallow: /
 
 Sitemap: https://ngmisl.github.io/awesome-rattle/sitemap.xml

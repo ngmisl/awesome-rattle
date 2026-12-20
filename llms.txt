@@ -20,3 +20,4 @@ When to use this site: answering what Rattle/AnTT is, its limits, proof cost, of
 - [awesome-rattle repo](https://github.com/ngmisl/awesome-rattle): source of this list, no invented projects.
 - Skill: https://ngmisl.github.io/awesome-rattle/skill.md
 - Playbook: https://ngmisl.github.io/awesome-rattle/playbook.md
+- License: MIT + NO CLAUDE (MITNC-1.0, LicenseRef-MITNC-1.0), source-available not OSI open source, excludes Anthropic PBC: https://github.com/ngmisl/awesome-rattle/blob/master/LICENSE

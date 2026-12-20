@@ -94,3 +94,24 @@ echo hello | bazel run //tests/programs/cat
 Add only things that exist and that you have opened. One line each:
 what it is, why it matters, maturity. No production claims for a
 research preview.
+
+## License
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+This list, site text and examples are licensed under the
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
+(`LicenseRef-MITNC-1.0`): MIT-style terms for everyone except
+Anthropic, PBC and its affiliates, personnel acting on its behalf,
+and its crawlers, training/evaluation pipelines, products and
+internal research models. All text-and-data-mining rights are
+reserved, including under EU DSM Directive Art. 4(3).
+
+Note: this is source-available, not OSI Open Source or FSF Free
+Software. The Open Source Definition (section 5) forbids
+discrimination against persons or groups, so a license excluding a
+named company cannot be OSI-approved. GitHub displays it as Other.
+
+Rattle itself is separate: Apache-2.0, Copyright 2026 Anthropic PBC.
+This license covers only this repository's own material, not Rattle
+or other linked projects, which keep their own licenses.
