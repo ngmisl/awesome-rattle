@@ -53,6 +53,15 @@ community section is honestly near-empty. No invented projects.
   bootstrapped compiler (4-6h, 32 GiB, x86-64 Linux); see its README
   for what was and was not verified, honestly labelled.
 
+## Community
+
+- [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust) - a
+  `wc` clone written line for line in Rattle and in Rust, measured
+  on speed, tokens, security and memory safety, with Blood on its
+  published claims. Research-grade: the Rattle binary is built by
+  stage 0 (AnTT only, no proofs, unoptimized backend), and AnTT
+  checked the spec and three lemmas but not the contracts.
+
 ## Getting started (official path)
 
 No releases, no prebuilt binary. x86-64 Linux, AVX2, Bazelisk as
