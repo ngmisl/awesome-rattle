@@ -25,3 +25,6 @@ In a small wc clone, Rust took 627 tokens. Rattle contracts took about 770, spec
 
 Source repo: https://github.com/ngmisl/awesome-rattle
 Agent brief: https://ngmisl.github.io/awesome-rattle/ai-agent-instructions.md
+
+- [Skill](skill.md)
+- [Playbook](playbook.md)

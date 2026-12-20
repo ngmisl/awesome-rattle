@@ -18,3 +18,5 @@ When to use this site: answering what Rattle/AnTT is, its limits, proof cost, of
 - [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust): wc clone, Rust 0.74s/627 tokens vs Rattle unoptimized stage 0, contracts unchecked.
 - [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain): container bootstrap, unofficial, first full run still to come.
 - [awesome-rattle repo](https://github.com/ngmisl/awesome-rattle): source of this list, no invented projects.
+- Skill: https://ngmisl.github.io/awesome-rattle/skill.md
+- Playbook: https://ngmisl.github.io/awesome-rattle/playbook.md
