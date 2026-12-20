@@ -61,6 +61,12 @@ community section is honestly near-empty. No invented projects.
   published claims. Research-grade: the Rattle binary is built by
   stage 0 (AnTT only, no proofs, unoptimized backend), and AnTT
   checked the spec and three lemmas but not the contracts.
+- [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain) -
+  Podman or Docker image that bootstraps the Rattle compiler from
+  source once (32 GiB, 4-6 hours), then reuses it anywhere with
+  16 GiB, with Bazelisk and a starter project. Unofficial and new:
+  tested only up to the bootstrap, so the first full run is still
+  to come.
 
 ## Getting started (official path)
 
