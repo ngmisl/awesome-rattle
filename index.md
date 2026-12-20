@@ -1,0 +1,27 @@
+# Awesome Rattle
+
+Curated resources for [Rattle](https://github.com/anthropics/rattle), Anthropic's Rust-like dependently-typed language for end-to-end verified programs, with contracts and proofs in AnTT.
+
+**Bank it. Watch it. Do not deploy it yet.**
+
+Research preview, checked 20 Dec 2026: not maintained, not security audited, known holes, x86-64 Linux only, no wasm. An unproved build has no runtime checks either.
+
+## Start here
+1. [Rattle guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md): contracts, invariants, proofs, what is missing.
+2. [Threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md): trusted base and known holes.
+3. [Agent skills](https://github.com/anthropics/rattle/tree/main/skills): copy into your agent tool before writing .rt or .antt.
+4. [AnTT](https://github.com/anthropics/rattle/tree/main/antt): cubical type theory, small kernel, Mathlib translated and checked.
+5. [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust): wc clone measured on speed, tokens, security and memory safety. Stage 0, contracts unchecked.
+6. [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain): container bootstrap image. Unofficial, first full run still to come.
+
+## Proof cost is the story
+In a small wc clone, Rust took 627 tokens. Rattle contracts took about 770, spec plus invariants toward 1,464. A proved build is a different safety class. Getting the proof is the expensive part.
+
+## Concepts worth stealing
+- Spec first. Contract is the review surface, kernel checks proofs.
+- Open goals are the feedback loop. Never weaken a contract to get a pass.
+- Verified unsafe and backend, assumptions stated explicitly.
+- Rust dialect as incremental adoption before functional correctness.
+
+Source repo: https://github.com/ngmisl/awesome-rattle
+Agent brief: https://ngmisl.github.io/awesome-rattle/ai-agent-instructions.md

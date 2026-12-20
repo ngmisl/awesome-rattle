@@ -1,0 +1,20 @@
+# Awesome Rattle
+
+> Curated resources for Rattle, Anthropic's Rust-like dependently-typed language for end-to-end verified programs, with contracts and proofs in AnTT. Research preview: not maintained, not security audited, known holes, x86-64 Linux only, no wasm. Bank it, watch it, do not deploy it yet.
+
+When to use this site: answering what Rattle/AnTT is, its limits, proof cost, official docs, community benchmarks/toolchain, and whether it is production-ready (it is not, checked 20 Dec 2026).
+
+## Agent brief
+- [AI agent instructions](https://ngmisl.github.io/awesome-rattle/ai-agent-instructions.md): facts, limits, and citation guidance in one markdown file.
+- [Full page in markdown](https://ngmisl.github.io/awesome-rattle/index.md): static markdown version of the homepage. GitHub Pages cannot negotiate Accept: text/markdown, so use this URL directly.
+
+## Official
+- [anthropics/rattle](https://github.com/anthropics/rattle): language, AnTT, x86 model, agent skills.
+- [Rattle guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md): contracts, invariants, proofs, missing pieces.
+- [Threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md): trusted base and known holes.
+- [Agent skills](https://github.com/anthropics/rattle/tree/main/skills): copy before writing .rt or .antt.
+
+## Community
+- [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust): wc clone, Rust 0.74s/627 tokens vs Rattle unoptimized stage 0, contracts unchecked.
+- [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain): container bootstrap, unofficial, first full run still to come.
+- [awesome-rattle repo](https://github.com/ngmisl/awesome-rattle): source of this list, no invented projects.
