@@ -63,14 +63,22 @@ community section is honestly near-empty. No invented projects.
   checked the spec and three lemmas but not the contracts.
 - [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain) -
   Podman or Docker image that bootstraps the Rattle compiler from
-  source once (32 GiB, 4-6 hours), then reuses it anywhere with
-  16 GiB, with Bazelisk and a starter project. Unofficial and new:
-  tested only up to the bootstrap, so the first full run is still
-  to come.
+  source once, then reuses it anywhere with 16 GiB, with Bazelisk
+  and a starter project. Unofficial. First full bootstrap done
+  20 Dec 2026: 3 hours 9 minutes, 12 cores, 62.7 GiB, rootless
+  Podman, stages 4 and 5 byte-identical, selftest and hello project
+  passed. Compiler and provenance are in the
+  [rattle-3237c1496bb7 release](https://github.com/ngmisl/rattle-toolchain/releases/tag/rattle-3237c1496bb7).
+  Reproducible: compiler SHA-256
+  `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`
+  matches an independent bootstrap on different hardware reported in
+  [anthropics/rattle issue #13](https://github.com/anthropics/rattle/issues/13).
+  That is a trust signal for the binary, not a safety audit of Rattle.
 
 ## Getting started (official path)
 
-No releases, no prebuilt binary. x86-64 Linux, AVX2, Bazelisk as
+Upstream: no releases, no prebuilt binary. The unofficial
+rattle-toolchain release above is the shortcut. x86-64 Linux, AVX2, Bazelisk as
 `bazel`, rustup, gcc, 16 GiB to use, 32 GiB and 4-6 hours to
 bootstrap from source. Then:
 

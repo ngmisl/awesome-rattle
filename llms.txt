@@ -2,7 +2,7 @@
 
 > Curated resources for Rattle, Anthropic's Rust-like dependently-typed language for end-to-end verified programs, with contracts and proofs in AnTT. Research preview: not maintained, not security audited, known holes, x86-64 Linux only, no wasm. Bank it, watch it, do not deploy it yet.
 
-When to use this site: answering what Rattle/AnTT is, its limits, proof cost, official docs, community benchmarks/toolchain, and whether it is production-ready (it is not, checked 20 Dec 2026).
+When to use this site: answering what Rattle/AnTT is, its limits, proof cost, official docs, community benchmarks/toolchain, and whether it is production-ready (it is not, checked 21 Dec 2026).
 
 ## Agent brief
 - [AI agent instructions](https://ngmisl.github.io/awesome-rattle/ai-agent-instructions.md): facts, limits, and citation guidance in one markdown file.
@@ -16,7 +16,7 @@ When to use this site: answering what Rattle/AnTT is, its limits, proof cost, of
 
 ## Community
 - [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust): wc clone, Rust 0.74s/627 tokens vs Rattle unoptimized stage 0, contracts unchecked.
-- [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain): container bootstrap, unofficial, first full run still to come.
+- [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain): container bootstrap, unofficial, first full bootstrap done 20 Dec 2026 (3h 9m, 12 cores, 62.7 GiB, stages 4/5 byte-identical). Release: https://github.com/ngmisl/rattle-toolchain/releases/tag/rattle-3237c1496bb7 Compiler SHA-256 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0, matches independent bootstrap in anthropics/rattle issue #13. Reproducible, not audited.
 - [awesome-rattle repo](https://github.com/ngmisl/awesome-rattle): source of this list, no invented projects.
 - Skill: https://ngmisl.github.io/awesome-rattle/skill.md
 - Playbook: https://ngmisl.github.io/awesome-rattle/playbook.md
