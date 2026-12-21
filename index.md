@@ -14,6 +14,13 @@ Research preview, checked 21 Dec 2026: not maintained, not security audited, kno
 5. [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust): wc clone measured on speed, tokens, security and memory safety. Rattle -O3, unproved, on 256 MB inputs on a 2-core 2.3 GHz Xeon VM: made-up text in 0.349 s (768 MB/s) vs 0.545 s (493 MB/s) for Rust's best build; loses on branch-predictable text, 0.346 s (777 MB/s) vs 0.252 s (1,066 MB/s). 64 KB executable, 124 KB peak memory. Every Rattle build there is unproved (no theorem, no run-time checks) and the contracts were never checked against the code.
 6. [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain): container bootstrap image. Unofficial, first full bootstrap done 20 Dec 2026 in 3h 9m on 12 cores, stages 4 and 5 byte-identical, 7.4 GB of stage output. [Release rattle-3237c1496bb7](https://github.com/ngmisl/rattle-toolchain/releases/tag/rattle-3237c1496bb7), image `ghcr.io/ngmisl/rattle-toolchain`, compiler SHA-256 `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`, matching at least 7 independent bootstraps on different hardware (anthropics/rattle issue #13).
 
+## Our experiments
+
+- Bootstrap reproducibility ([rattle-toolchain](https://github.com/ngmisl/rattle-toolchain)): full bootstrap 20 Dec 2026, 3h 9m, 12 cores, 62.7 GiB, stages 4 and 5 byte-identical, compiler SHA-256 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0 matched at least 7 independent bootstraps. Reproducible binary, not a safety audit.
+- Proof cost, wc clone ([rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust)): Rust 627 tokens, Rattle 770 with contracts, 1,464 with spec and invariants. Unproved builds, no theorem, no run-time checks, less safe than Rust until proved.
+- Escrow ledger core ([examples/escrow-ledger](https://github.com/ngmisl/awesome-rattle/tree/master/examples/escrow-ledger)): contracts plus AnTT theorems plus Rust reference, honestly labelled not yet run with the Rattle compiler.
+- Verdict: small proved cores already have a place, ledger math, payment state machines, permission checks, untrusted-input parsers. Platform bet banked until a maintained fork, prebuilt binaries, wasm or ARM, or a registry.
+
 ## Community tools and projects (imported)
 
 Imported 21 Dec 2026 from [lahavi/awesome-rattle](https://github.com/lahavi/awesome-rattle) (CC0-1.0). All 44 linked repositories existence-checked that day; descriptions copied from that list, proof claims are each project's own, not independently verified here. Full descriptions in the [README](https://github.com/ngmisl/awesome-rattle#community-tools-and-projects-imported).
