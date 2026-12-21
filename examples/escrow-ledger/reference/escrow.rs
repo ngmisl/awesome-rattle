@@ -17,9 +17,9 @@ pub fn release(total: u32, paid: u32, amount: u32) -> u32 {
 }
 
 fn main() {
-    // Treppan-shaped numbers, minor units dropped: contract 1,150,000,
-    // paid 483,000, next instalment 11,500.
-    let (total, paid, instalment) = (1_150_000u32, 483_000u32, 11_500u32);
+    // Example figures, minor units dropped: contract 1,000,000,
+    // paid 400,000, next instalment 10,000.
+    let (total, paid, instalment) = (1_000_000u32, 400_000u32, 10_000u32);
     println!("total={total} paid={paid} remaining={}", remaining(total, paid));
     println!("instalment {instalment} releasable={}", releasable(total, paid, instalment));
     println!("after release paid={}", release(total, paid, instalment));
@@ -31,8 +31,8 @@ mod tests {
     use super::*;
     #[test]
     fn invariant_holds() {
-        for total in [0u32, 1, 100, 1_150_000] {
-            for paid in [0u32, 1, 50, 483_000] {
+        for total in [0u32, 1, 100, 1_000_000] {
+            for paid in [0u32, 1, 50, 400_000] {
                 if paid <= total {
                     assert_eq!(remaining(total, paid) + paid, total);
                 }

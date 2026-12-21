@@ -4,23 +4,33 @@ Milestone escrow core: `remaining`, `releasable`, `release`.
 Contracts state the invariant money people actually care about:
 released never exceeds held, remaining + paid = total.
 
-## Honest verification status (19 Dec 2026)
+## Honest verification status (21 Dec 2026)
 
-- `reference/escrow.rs`: plain Rust, compiled and tested on the
-  Muse VM (rustc 1.99.1). 2 tests pass. Demo output:
-  total=1150000 paid=483000 remaining=667000, instalment 11500
-  releasable, overdraw 700000 refused.
+- `reference/escrow.rs`: plain Rust with example figures, re-run
+  21 Dec 2026 with rustc 1.100.1. `rustc --test` runs 2 tests,
+  both pass. Demo output of
+  `rustc --edition 2021 -O escrow.rs -o /tmp/escrow && /tmp/escrow`:
+
+  ```
+  total=1000000 paid=400000 remaining=600000
+  instalment 10000 releasable=true
+  after release paid=410000
+  overdraw 700,000 releasable=false
+  ```
+
 - `../antt-escrow`: same theorems in AnTT alone. Checkable with a
   cargo-built `antt` binary, no Rattle bootstrap needed.
 - `src/lib.rt`: Rattle crate following the official skill pattern.
-  NOT yet verified: bootstrapping the compiler needs 32 GiB and
-  4-6 hours (this VM has 7 GiB). First run on a suitable machine
-  is expected to surface open goals, notably u32 overflow in
-  `releasable` when paid + amount wraps, which the Rust reference
-  handles with checked_add and the contract must rule out. That
-  is the point of the exercise: the proof finds what tests miss.
+  NOT yet verified. A compiler now exists: our unofficial
+  [rattle-3237c1496bb7 release](https://github.com/ngmisl/rattle-toolchain/releases/tag/rattle-3237c1496bb7)
+  (16 GiB to use), but this crate has not been run with it yet.
+  The first run is expected to surface open goals, notably u32
+  overflow in `releasable` when paid + amount wraps, which the Rust
+  reference handles with checked_add and the contract must rule
+  out. That is the point of the exercise: the proof finds what
+  tests miss.
 
-## Run the verified version (when a compiler exists)
+## Run the verified version
 
 Copy `skills/rattle` and `skills/antt` from anthropics/rattle into
 your agent tool first. Then from a Bazel module that overrides
