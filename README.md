@@ -87,6 +87,24 @@ its source list. No invented projects.
   reported in
   [anthropics/rattle issue #13](https://github.com/anthropics/rattle/issues/13).
   That is a trust signal for the binary, not a safety audit of Rattle.
+- [rattle-llm-advantage](https://github.com/ngmisl/rattle-llm-advantage) -
+  Question: with Claude Opus 5.5 (effort max) writing and reviewing
+  all code, does Rattle beat Rust? Hash-frozen protocol, 3 small
+  tasks (CompactSize encode/decode of untrusted bytes, wallet amount
+  arithmetic near u64::MAX and MAX_MONEY, ML-KEM Barrett reduction
+  over all 65,536 i16 values), 2 replicates per task and arm, hidden
+  oracle, seeded mutants. Result: 12 of 12 runs converged and passed
+  the hidden oracle; in the seeded mutant sample each gate rejected
+  every compiled mutant that failed the hidden oracle (Rust's
+  LLM-written tests 87 of 87, Rattle's proofs 100 of 100), so no
+  wrong program reached the LLM reviewers. Rattle cost 1.54x the
+  model spend and 1.43x the coder time. What the owner must read to
+  trust the code was 3.5 to 5.7x shorter in Rattle (contracts and
+  spec definitions vs code plus tests, in tokens), if the owner
+  reads AnTT, which this experiment did not test. Verdict: no
+  measurable advantage at catching the sampled first-order bugs on
+  these three tasks. Both arms were at the ceiling, so harder bugs,
+  maintenance and weaker models remain untested.
 
 ## Our experiments
 
@@ -121,6 +139,24 @@ are ours, measured as stated, not vendor claims.
   labelled: the Rattle crate has not been run with the compiler
   yet. Verdict: the shape fits small money cores where the spec
   fits on one screen.
+- **LLM coder, Rattle vs Rust** ([rattle-llm-advantage](https://github.com/ngmisl/rattle-llm-advantage)):
+  Question: with Claude Opus 5.5 (effort max) writing and reviewing
+  all code, does Rattle beat Rust? Hash-frozen protocol, 3 small
+  tasks (CompactSize encode/decode of untrusted bytes, wallet amount
+  arithmetic near u64::MAX and MAX_MONEY, ML-KEM Barrett reduction
+  over all 65,536 i16 values), 2 replicates per task and arm, hidden
+  oracle, seeded mutants. Result: 12 of 12 runs converged and passed
+  the hidden oracle; in the seeded mutant sample each gate rejected
+  every compiled mutant that failed the hidden oracle (Rust's
+  LLM-written tests 87 of 87, Rattle's proofs 100 of 100), so no
+  wrong program reached the LLM reviewers. Rattle cost 1.54x the
+  model spend and 1.43x the coder time. What the owner must read to
+  trust the code was 3.5 to 5.7x shorter in Rattle (contracts and
+  spec definitions vs code plus tests, in tokens), if the owner
+  reads AnTT, which this experiment did not test. Verdict: no
+  measurable advantage at catching the sampled first-order bugs on
+  these three tasks. Both arms were at the ceiling, so harder bugs,
+  maintenance and weaker models remain untested.
 - **Where it already has a place**: there is very little human
   review left in AI-generated code, so a machine-checked contract
   is a second reviewer that never skims. Small proved cores now:
@@ -128,8 +164,11 @@ are ours, measured as stated, not vendor claims.
   checks, parsers for untrusted input. Proved builds only, boring
   Rust shell around it, not the whole product, no client data on
   an unmaintained preview. Platform bet stays banked until a
-  maintained fork, prebuilt binaries, wasm or ARM target, or a
-  package registry appears.
+  maintained fork, official prebuilt binaries, wasm or ARM target, or a
+  package registry appears. Our LLM-coder experiment found no
+  measurable bug-catching gain over LLM-written Rust tests on three
+  small kernels; the gain it did measure was in what the owner has
+  to read.
 - **Agent workflow**: [skill.md](skill.md) and
   [playbook.md](playbook.md) in this repo are the distilled
   workflow: spec first, open goals as the feedback loop, never
