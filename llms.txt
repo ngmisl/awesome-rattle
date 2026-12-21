@@ -17,6 +17,43 @@ When to use this site: answering what Rattle/AnTT is, its limits, proof cost, of
 ## Community
 - [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust): wc clone. Rattle -O3, unproved, on 256 MB inputs on a 2-core 2.3 GHz Xeon VM: made-up text in 0.349 s (768 MB/s) vs 0.545 s (493 MB/s) for Rust's best build; loses on branch-predictable text, 0.346 s (777 MB/s) vs 0.252 s (1,066 MB/s). 64 KB executable, 124 KB peak memory. Tokens: Rust 627, Rattle 770 with contracts, 1,464 with spec and invariants. Every Rattle build there is unproved (no theorem, no run-time checks) and the contracts were never checked against the code.
 - [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain): container bootstrap, unofficial, first full bootstrap done 20 Dec 2026 (3h 9m, 12 cores, 62.7 GiB, stages 4/5 byte-identical, 7.4 GB of stage output). Release: https://github.com/ngmisl/rattle-toolchain/releases/tag/rattle-3237c1496bb7 Image: ghcr.io/ngmisl/rattle-toolchain Compiler SHA-256 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0, matches at least 7 independent bootstraps on different hardware in anthropics/rattle issue #13. Reproducible, not audited.
+- Community tools and projects imported 21 Dec 2026 from lahavi/awesome-rattle (CC0-1.0), 44 repositories existence-checked, descriptions copied, proof claims are each project's own and not independently verified: full list https://github.com/ngmisl/awesome-rattle#community-tools-and-projects-imported
+  - Editor Support: [rattlekit](https://github.com/ohernandezdev/rattlekit)
+  - Editor Support: [rattle-editors](https://github.com/christopherkarani/rattle-editors)
+  - Editor Support: [tree-sitter-rattle](https://github.com/dabeeruhlaq12-cell/tree-sitter-rattle)
+  - Editor Support: [antt-vscode](https://github.com/zwade/antt-vscode)
+  - Proof Auditing: [rattle-assure](https://github.com/EuanSmith2/rattle-assure)
+  - Proof Auditing: [rattle-audit](https://github.com/dhruvildarji/rattle-audit)
+  - Proof Auditing: [codeql-rattle](https://github.com/flisk-sh/codeql-rattle)
+  - Proof Auditing: [rattle-contract-review](https://github.com/TheTradoor/rattle-contract-review)
+  - Getting Started: [rattle-workshop](https://github.com/pete-builds/rattle-workshop)
+  - Getting Started: [hiss](https://github.com/mikamika06/hiss)
+  - Getting Started: [rattle-skill](https://github.com/gizmax/rattle-skill)
+  - Getting Started: [rattle-by-example](https://github.com/mikamika06/rattle-by-example)
+  - Getting Started: [rattlings](https://github.com/fkodom/rattlings)
+  - Libraries and Applications: [fang](https://github.com/grandimam/fang)
+  - Libraries and Applications: [ratio](https://github.com/xuckless/ratio)
+  - Libraries and Applications: [abacus-and-slate](https://github.com/IndyWH/abacus-and-slate)
+  - Libraries and Applications: [lanternwold](https://github.com/mikamika06/lanternwold)
+  - Libraries and Applications: [rattledex](https://github.com/Decryptu/rattledex)
+  - Libraries and Applications: [RattleSnake](https://github.com/SamG-Coder/RattleSnake)
+  - Libraries and Applications: [otp-rattle](https://github.com/jaher/otp-rattle)
+  - Libraries and Applications: [rattle-roaringbitmap](https://github.com/OnlyMyRailgun/rattle-roaringbitmap)
+  - Libraries and Applications: [coilson](https://github.com/iluebbe/coilson)
+  - Libraries and Applications: [rattle-mark](https://github.com/benelog/rattle-mark)
+  - Libraries and Applications: [Keratine](https://github.com/benelog/keratine)
+  - Libraries and Applications: [Bob](https://github.com/Bndrwe/bob)
+  - Libraries and Applications: [evm-rattle](https://github.com/jiayaoqijia/evm-rattle)
+  - Libraries and Applications: [Rattletoads](https://github.com/sadovsky/rattletoads)
+  - Libraries and Applications: [curdle](https://github.com/oddurs/curdle)
+  - Proofs in AnTT: [percolator-antt](https://github.com/aeyakovenko/percolator-antt)
+  - Proofs in AnTT: [svm-antt](https://github.com/aeyakovenko/svm-antt)
+  - Proofs in AnTT: [proofscope](https://github.com/dabeeruhlaq12-cell/proofscope)
+  - Ports and Backends: [rattle-wasm](https://github.com/mikamika06/rattle-wasm)
+  - Ports and Backends: [Rattle for arm64 macOS](https://github.com/punnerud/rattle-macos)
+  - Ports and Backends: [rattle-alu](https://github.com/innovisora-ai/rattle-alu)
+  - Ports and Backends: [elf-in-browser](https://github.com/mikamika06/elf-in-browser)
+  - Ports and Backends: [Rattle on QEMU Q35](https://github.com/9elements/rattle-qemu-boot/tree/main/firmware/q35)
 - Getting a compiler: upstream has no official releases or prebuilt binary. Our unofficial release rattle-3237c1496bb7 (image ghcr.io/ngmisl/rattle-toolchain) skips the bootstrap and needs 16 GiB to use. Bootstrap from source needs 32 GiB: upstream estimates 4-6 hours on 12 cores; ours took 3h 9m on 12 cores and left 7.4 GB of stage output (rattle-toolchain README estimate: about 60 GB of disk in total).
 - [awesome-rattle repo](https://github.com/ngmisl/awesome-rattle): source of this list, no invented projects.
 - Skill: https://ngmisl.github.io/awesome-rattle/skill.md
