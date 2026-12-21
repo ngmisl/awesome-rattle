@@ -88,6 +88,53 @@ its source list. No invented projects.
   [anthropics/rattle issue #13](https://github.com/anthropics/rattle/issues/13).
   That is a trust signal for the binary, not a safety audit of Rattle.
 
+## Our experiments
+
+Things we actually ran, with the verdict each one earned. Numbers
+are ours, measured as stated, not vendor claims.
+
+- **Bootstrap reproducibility** ([rattle-toolchain](https://github.com/ngmisl/rattle-toolchain)):
+  full bootstrap from source on a desktop, 20 Dec 2026, 3 hours
+  9 minutes, 12 cores, 62.7 GiB, rootless Podman, stages 4 and 5
+  byte-identical. Compiler SHA-256
+  `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`
+  matched at least 7 independent bootstraps on different hardware
+  in [anthropics/rattle issue #13](https://github.com/anthropics/rattle/issues/13).
+  Verdict: the binary is reproducible, which is a trust signal for
+  the artifact, not a safety audit of Rattle.
+- **Proof cost, wc clone** ([rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust)):
+  same program line for line in Rattle and Rust. Tokens: Rust 627,
+  Rattle 770 with contracts, 1,464 with spec and invariants.
+  Speed at `-O3` on 256 MB inputs, 2-core 2.3 GHz Xeon VM: Rattle
+  0.349 s vs Rust 0.545 s on made-up text, loses 0.346 s vs
+  0.252 s on branch-predictable text. 64 KB executable, 124 KB
+  peak memory. Every Rattle build there is unproved, so no theorem
+  covers it and it has no run-time checks either; AnTT checked the
+  spec and three lemmas, contracts were never checked against the
+  code. Verdict: contracts cost about 1.2x tokens, spec plus
+  invariants about 2.3x. The proof is the expensive part, and an
+  unproved build is less safe than Rust.
+- **Escrow ledger core** ([examples/escrow-ledger](examples/escrow-ledger)):
+  milestone escrow, money released never exceeds money held, as a
+  Rattle crate with contracts, an AnTT-only version of the same
+  theorems, and a plain Rust reference with tests. Honestly
+  labelled: the Rattle crate has not been run with the compiler
+  yet. Verdict: the shape fits small money cores where the spec
+  fits on one screen.
+- **Where it already has a place**: there is very little human
+  review left in AI-generated code, so a machine-checked contract
+  is a second reviewer that never skims. Small proved cores now:
+  ledger and escrow math, payment state machines, permission
+  checks, parsers for untrusted input. Proved builds only, boring
+  Rust shell around it, not the whole product, no client data on
+  an unmaintained preview. Platform bet stays banked until a
+  maintained fork, prebuilt binaries, wasm or ARM target, or a
+  package registry appears.
+- **Agent workflow**: [skill.md](skill.md) and
+  [playbook.md](playbook.md) in this repo are the distilled
+  workflow: spec first, open goals as the feedback loop, never
+  weaken a contract to get a pass.
+
 ## Community tools and projects (imported)
 
 Imported 21 Dec 2026 from
