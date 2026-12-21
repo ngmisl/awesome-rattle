@@ -58,9 +58,12 @@ community section is honestly near-empty. No invented projects.
 - [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust) - a
   `wc` clone written line for line in Rattle and in Rust, measured
   on speed, tokens, security and memory safety, with Blood on its
-  published claims. Research-grade: the Rattle binary is built by
-  stage 0 (AnTT only, no proofs, unoptimized backend), and AnTT
-  checked the spec and three lemmas but not the contracts.
+  published claims. Built at `-O3` by the bootstrapped compiler, it
+  reads made-up text at 768 MB/s against 493 MB/s for Rust's best
+  build, and loses on branch-predictable text, 777 against 1,066.
+  Its executable is 64 KB and peaks at 124 KB of memory. Research-
+  grade: every Rattle build there is unproved, and AnTT checked the
+  spec and three lemmas but not the contracts.
 - [rattle-toolchain](https://github.com/ngmisl/rattle-toolchain) -
   Podman or Docker image that bootstraps the Rattle compiler from
   source once, then reuses it anywhere with 16 GiB, with Bazelisk
