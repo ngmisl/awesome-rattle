@@ -106,6 +106,19 @@ its source list. No invented projects.
   these three tasks. Both arms were at the ceiling, so harder bugs,
   maintenance and weaker models remain untested.
 
+- [rsattle](https://github.com/ngmisl/rsattle) - Rattle contracts
+  back in ordinary Rust: `#[contract]` above the function,
+  `cargo rsattle` gate, proven for every input via Verus, with
+  `CONTRACTS.md` as the one-page owner review. Gate refuses LLM
+  shortcuts and silent promise weakening. Measured on the
+  rattle-llm-advantage kernels: 47/47 mutants stopped,
+  CONTRACTS.md 358 to 1,024 tokens (6 to 9x less than code plus
+  tests), gate 1.4 to 3.2s, identical compiled instructions,
+  builds ARM and wasm (compiled, not run). Version 0.1.0,
+  22 Dec 2026, unofficial, not audited, not on crates.io, gate
+  tried on x86-64 Linux only. Keeps the contract idea, leaves
+  the language: compiler, crates and targets stay Rust.
+
 ## Our experiments
 
 Things we actually ran, with the verdict each one earned. Numbers
