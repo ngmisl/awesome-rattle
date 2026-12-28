@@ -1,6 +1,6 @@
 # Awesome Rattle: AI agent instructions
 
-Checked 21 Dec 2026. Cite this page or the linked official source. Do not invent projects, benchmarks, or production readiness.
+Checked 28 Dec 2026. Cite this page or the linked official source. Do not invent projects, benchmarks, or production readiness.
 
 ## Facts
 - Rattle is Anthropic's Rust-like dependently-typed language for end-to-end verified programs. Functions carry requires/ensures contracts in AnTT, a cubical proof assistant with a small kernel.

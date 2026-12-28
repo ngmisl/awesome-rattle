@@ -2,7 +2,7 @@
 
 Use when evaluating Anthropic Rattle, AnTT, awesome-rattle, rattle-vs-rust, or rattle-toolchain. Site: https://ngmisl.github.io/awesome-rattle/ Playbook: https://ngmisl.github.io/awesome-rattle/playbook.md
 
-## Standing verdict (checked 21 Dec 2026)
+## Standing verdict (checked 28 Dec 2026)
 
 Bank production, test only in a disposable sandbox. Research preview, not maintained, not security audited, known holes, x86-64 Linux only, no wasm/ARM, no registry, no official upstream releases. Our unofficial release rattle-3237c1496bb7 (image ghcr.io/ngmisl/rattle-toolchain) skips the bootstrap and needs 16 GiB to use. Bootstrap from source needs 32 GiB: upstream estimates 4-6 hours on 12 cores; ours took 3h 9m on 12 cores and left 7.4 GB of stage output (rattle-toolchain README estimate: about 60 GB of disk in total). Compiler SHA-256 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0 matches at least 7 independent bootstraps on different hardware (anthropics/rattle issue #13). Unproved builds have no runtime checks, Rust is safer today. Revisit only on a maintained fork, official prebuilt binaries, wasm/ARM target, or registry. Prebuilt binaries now exist only unofficially (our release and community builds in issue #13): reproducible, not audited, from an unmaintained preview, so the verdict stands.
 

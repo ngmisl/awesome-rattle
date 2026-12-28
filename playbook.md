@@ -1,6 +1,6 @@
 # Rattle playbook
 
-Checked 21 Dec 2026. Source: https://github.com/anthropics/rattle
+Checked 28 Dec 2026. Source: https://github.com/anthropics/rattle
 Site: https://ngmisl.github.io/awesome-rattle/ Skill: https://ngmisl.github.io/awesome-rattle/skill.md
 
 ## Verdict: bank production, test one small crate in a sandbox
