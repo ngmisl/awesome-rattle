@@ -1,5 +1,7 @@
 # Awesome Rattle
 
+[![Awesome Blood](https://img.shields.io/badge/Awesome-Blood-7a1f2b)](https://ngmisl.github.io/awesome-blood/)
+
 Curated resources for [Rattle](https://github.com/anthropics/rattle),
 Anthropic's Rust-like dependently-typed language for end-to-end
 verified programs, with contracts and proofs in AnTT.
